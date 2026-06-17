@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17231f">
+    <meta name="description" content="FitFuelApp voor voeding, training, hydratatie en progressie.">
+    <title>FitFuelApp</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="rail" aria-label="FitFuel navigatie">
+        <a class="brand" href="#dashboard" aria-label="FitFuelApp dashboard">
+          <img src="assets/icon.svg" alt="">
+          <span>FitFuelApp</span>
+        </a>
+        <nav class="rail-nav" aria-label="Onderdelen">
+          <button class="nav-button active" type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
+          <button class="nav-button" type="button" data-view="food" aria-pressed="false">Voeding</button>
+          <button class="nav-button" type="button" data-view="training" aria-pressed="false">Training</button>
+          <button class="nav-button" type="button" data-view="gyms" aria-pressed="false">Gyms</button>
+          <button class="nav-button" type="button" data-view="macroMenu" aria-pressed="false">Macro menu</button>
+          <button class="nav-button" type="button" data-view="plan" aria-pressed="false">Plan</button>
+          <button class="nav-button" type="button" data-view="profile" aria-pressed="false">Profiel</button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dateLabel">Vandaag</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" id="installButton" aria-label="App installeren" hidden>↓</button>
+            <button class="text-button" type="button" id="resetDayButton">Dag resetten</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" aria-labelledby="dashboardTitle">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Fuel score</p>
+              <h2 id="dashboardTitle">Train hard, eet precies.</h2>
+              <p>Je dag wordt automatisch samengevat op calorieen, eiwit, water en trainingsvolume.</p>
+            </div>
+            <div class="score-ring" aria-label="Dagscore">
+              <svg viewBox="0 0 120 120" role="img">
+                <circle cx="60" cy="60" r="48"></circle>
+                <circle id="scoreArc" cx="60" cy="60" r="48"></circle>
+              </svg>
+              <strong id="scoreValue">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Calorieen</span>
+              <strong><output id="caloriesOut">0</output> kcal</strong>
+              <div class="meter"><i id="calorieMeter"></i></div>
+              <small id="calorieMeta">0 over</small>
+            </article>
+            <article class="metric-card">
+              <span>Eiwit</span>
+              <strong><output id="proteinOut">0</output> g</strong>
+              <div class="meter protein"><i id="proteinMeter"></i></div>
+              <small id="proteinMeta">0 over</small>
+            </article>
+            <article class="metric-card">
+              <span>Water</span>
+              <strong><output id="waterOut">0</output> ml</strong>
+              <div class="meter water"><i id="waterMeter"></i></div>
+              <small id="waterMeta">0 over</small>
+            </article>
+            <article class="metric-card">
+              <span>Volume</span>
+              <strong><output id="volumeOut">0</output> kg</strong>
+              <div class="meter volume"><i id="volumeMeter"></i></div>
+              <small id="volumeMeta">0 sets</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Vandaag</p>
+                  <h2>Snelle invoer</h2>
+                </div>
+              </div>
+              <form class="quick-form" id="quickMealForm">
+                <label>Maaltijd
+                  <input name="name" required placeholder="Kwark met banaan">
+                </label>
+                <label>Kcal
+                  <input name="calories" required type="number" inputmode="decimal" min="0" placeholder="420">
+                </label>
+                <label>Eiwit
+                  <input name="protein" required type="number" inputmode="decimal" min="0" placeholder="35">
+                </label>
+                <button class="primary-button" type="submit">Opslaan</button>
+              </form>
+              <div class="list" id="todayMeals"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Trend</p>
+                  <h2>Weekoverzicht</h2>
+                </div>
+              </div>
+              <div class="chart" id="weekChart" aria-label="Weekgrafiek"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="food" aria-labelledby="foodTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Voeding</p>
+              <h2 id="foodTitle">Macro tracker</h2>
+            </div>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Standaardmaaltijden</p>
+                <h2>Snel toevoegen</h2>
+              </div>
+            </div>
+            <div class="standard-meal-grid" id="standardMealGrid"></div>
+          </section>
+          <section class="panel scanner-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Scanner</p>
+                <h2>Barcode scannen</h2>
+              </div>
+              <button class="text-button" type="button" id="startScannerButton">Camera</button>
+            </div>
+            <div class="scanner-box" id="scannerBox" hidden>
+              <div class="html5-scanner" id="html5Scanner" hidden></div>
+              <video id="scannerVideo" muted playsinline></video>
+              <span class="scan-line" aria-hidden="true"></span>
+            </div>
+            <div class="scanner-actions">
+              <input id="barcodeInput" inputmode="numeric" autocomplete="off" placeholder="Barcode handmatig">
+              <button class="text-button" type="button" id="lookupBarcodeButton">Zoeken</button>
+            </div>
+            <p class="scanner-status" id="scannerStatus">Start de camera of vul de barcode in.</p>
+            <div class="scanner-result" id="scannerResult"></div>
+          </section>
+          <form class="form-panel" id="mealForm">
+            <label>Type
+              <select name="type">
+                <option>Ontbijt</option>
+                <option>Lunch</option>
+                <option>Diner</option>
+                <option>Snack</option>
+              </select>
+            </label>
+            <label>Naam
+              <input name="name" required placeholder="Kip rijst bowl">
+            </label>
+            <label>Calorieen
+              <input name="calories" required type="number" min="0" inputmode="decimal">
+            </label>
+            <label>Eiwit g
+              <input name="protein" required type="number" min="0" inputmode="decimal">
+            </label>
+            <label>Koolhydraten g
+              <input name="carbs" type="number" min="0" inputmode="decimal" value="0">
+            </label>
+            <label>Vet g
+              <input name="fat" type="number" min="0" inputmode="decimal" value="0">
+            </label>
+            <input name="barcode" type="hidden">
+            <button class="primary-button" type="submit">Maaltijd toevoegen</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Food log</h2>
+              <button class="text-button" type="button" id="clearMealsButton">Wissen</button>
+            </div>
+            <div class="list" id="mealList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="training" aria-labelledby="trainingTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Training</p>
+              <h2 id="trainingTitle">Workout log</h2>
+            </div>
+          </div>
+          <form class="form-panel" id="workoutForm">
+            <label>Training
+              <input name="workout" required placeholder="Push day">
+            </label>
+            <label>Oefening
+              <input name="exercise" required placeholder="Bench press">
+            </label>
+            <label>Sets
+              <input name="sets" required type="number" min="1" value="3">
+            </label>
+            <label>Reps
+              <input name="reps" required type="number" min="1" value="10">
+            </label>
+            <label>Gewicht kg
+              <input name="weight" required type="number" min="0" inputmode="decimal" value="40">
+            </label>
+            <button class="primary-button" type="submit">Workout opslaan</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Trainingen</h2>
+              <button class="text-button" type="button" id="clearWorkoutsButton">Wissen</button>
+            </div>
+            <div class="list" id="workoutList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="gyms" aria-labelledby="gymsTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Gym finder</p>
+              <h2 id="gymsTitle">Gyms zoeken bij je schema</h2>
+            </div>
+          </div>
+          <section class="form-panel gym-search-panel">
+            <label>Plaats of wijk
+              <input id="gymLocationInput" placeholder="Bijv. Amsterdam West">
+            </label>
+            <label>Trainingsschema
+              <select id="gymScheduleSelect">
+                <option value="strength">Spiermassa en kracht</option>
+                <option value="hyrox">Hyrox en conditie</option>
+                <option value="pilates">Pilates en core</option>
+                <option value="beginner">Beginner full-body</option>
+              </select>
+            </label>
+            <button class="primary-button" type="button" id="renderGymSearchButton">Zoek passende gyms</button>
+          </section>
+          <div class="gym-grid" id="gymGrid"></div>
+        </section>
+
+        <section class="view" id="macroMenu" aria-labelledby="macroMenuTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Macro menu</p>
+              <h2 id="macroMenuTitle">Recepten en kant-en-klaar</h2>
+            </div>
+          </div>
+          <section class="panel macro-target-panel">
+            <div>
+              <p class="eyebrow">Nog te halen vandaag</p>
+              <h2 id="macroTargetTitle">Macro targets</h2>
+            </div>
+            <div class="macro-target-grid" id="macroTargetGrid"></div>
+          </section>
+          <div class="macro-row-wrap">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Rij 1</p>
+                  <h2>Recepten</h2>
+                </div>
+              </div>
+              <div class="meal-suggestion-row" id="recipeSuggestionRow"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Rij 2</p>
+                  <h2>Kant-en-klaar</h2>
+                </div>
+              </div>
+              <div class="meal-suggestion-row" id="readyMealSuggestionRow"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="plan" aria-labelledby="planTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Plan</p>
+              <h2 id="planTitle">Dagplanning</h2>
+            </div>
+          </div>
+          <div class="planner-grid" id="plannerGrid"></div>
+          <section class="panel water-panel">
+            <div>
+              <p class="eyebrow">Hydratatie</p>
+              <h2>Water intake</h2>
+            </div>
+            <div class="water-actions">
+              <button class="icon-button" type="button" data-water="250" aria-label="250 ml toevoegen">+</button>
+              <button class="icon-button" type="button" data-water="-250" aria-label="250 ml verwijderen">−</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="profile" aria-labelledby="profileTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Profiel</p>
+              <h2 id="profileTitle">Doelen</h2>
+            </div>
+          </div>
+          <form class="form-panel" id="profileForm">
+            <label>Naam
+              <input name="name" required>
+            </label>
+            <label>Doel
+              <select name="goal">
+                <option>Spiermassa opbouwen</option>
+                <option>Droger worden</option>
+                <option>Conditie verbeteren</option>
+                <option>Onderhouden</option>
+              </select>
+            </label>
+            <label>Caloriedoel
+              <input name="calorieGoal" required type="number" min="1000">
+            </label>
+            <label>Eiwitdoel g
+              <input name="proteinGoal" required type="number" min="40">
+            </label>
+            <label>Waterdoel ml
+              <input name="waterGoal" required type="number" min="500" step="250">
+            </label>
+            <button class="primary-button" type="submit">Profiel opslaan</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobiele navigatie">
+      <button class="nav-button active" type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
+      <button class="nav-button" type="button" data-view="food" aria-pressed="false">Voeding</button>
+      <button class="nav-button" type="button" data-view="training" aria-pressed="false">Training</button>
+      <button class="nav-button" type="button" data-view="gyms" aria-pressed="false">Gyms</button>
+      <button class="nav-button" type="button" data-view="macroMenu" aria-pressed="false">Macro</button>
+      <button class="nav-button" type="button" data-view="plan" aria-pressed="false">Plan</button>
+      <button class="nav-button" type="button" data-view="profile" aria-pressed="false">Profiel</button>
+    </nav>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "FitFuelApp",
+  "short_name": "FitFuel",
+  "description": "Voeding, training, water en progressie in een lokale fitness app.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1eb",
+  "theme_color": "#17231f",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
